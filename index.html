@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RateFlix – IMDb and Metacritic ratings on Netflix</title>
+  <meta name="description" content="RateFlix shows IMDb ratings, Metacritic scores and release year on Netflix titles, so you know what's worth watching before you click.">
+  <link rel="icon" href="icon128.png">
+  <style>
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; color: #fff; min-height: 100vh;
+      background: radial-gradient(1000px 420px at 50% -120px, rgba(229,9,20,.28), transparent 70%), #141414;
+      font: 16px/1.65 "Helvetica Neue", Helvetica, Arial, sans-serif;
+    }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 0 20px; }
+    nav { display: flex; justify-content: space-between; align-items: center; padding: 22px 0; }
+    nav .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; color: #fff; text-decoration: none; }
+    nav .brand img { width: 32px; height: 32px; border-radius: 8px; }
+    nav .links a { color: #b3b3b3; text-decoration: none; margin-left: 18px; font-size: 14px; }
+    nav .links a:hover { color: #f5c518; }
+
+    .hero { text-align: center; padding: 48px 0 36px; }
+    .hero img { width: 96px; height: 96px; border-radius: 22px; box-shadow: 0 10px 30px rgba(229,9,20,.5); }
+    h1 { font-size: 44px; margin: 20px 0 8px; letter-spacing: .3px; }
+    .tagline { color: #b3b3b3; font-size: 19px; margin: 0 0 26px; }
+    .cta { display: inline-block; background: #e50914; color: #fff; text-decoration: none;
+           font-weight: 700; padding: 13px 26px; border-radius: 6px; transition: background .15s; }
+    .cta:hover { background: #b20710; }
+    .cta.ghost { background: rgba(109,109,110,.7); margin-left: 8px; }
+    .cta.ghost:hover { background: rgba(109,109,110,.45); }
+
+    .badge { display: inline-flex; align-items: center; gap: 10px; margin-top: 30px; padding: 8px 12px;
+             background: #000; border-radius: 6px; font-size: 15px; }
+    .imdb { background: #f5c518; color: #000; font-weight: 800; font-size: .85em; padding: 2px 5px; border-radius: 3px; }
+    .join { display: inline-flex; }
+    .mc { background: #fff; color: #000; font-weight: 700; font-size: .85em; padding: 2px 5px; border-radius: 3px 0 0 3px; }
+    .sc { background: #00ce7a; color: #000; font-weight: 700; padding: 2px 5px; border-radius: 0 3px 3px 0; }
+
+    section { margin: 18px 0; padding: 24px 26px; background: #181818; border: 1px solid #2f2f2f;
+              border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,.45); }
+    h2 { margin: 0 0 12px; font-size: 13px; letter-spacing: 1.2px; text-transform: uppercase; color: #f5c518; }
+    p { margin: 0 0 10px; color: #e5e5e5; } p:last-child { margin-bottom: 0; }
+    ul, ol { margin: 0; padding-left: 22px; color: #e5e5e5; } li { margin: 6px 0; }
+    a { color: #fff; text-underline-offset: 3px; } a:hover { color: #f5c518; }
+    details { border-top: 1px solid #2f2f2f; padding: 12px 0; }
+    details:first-of-type { border-top: 0; padding-top: 0; }
+    summary { cursor: pointer; font-weight: 600; }
+    details p { margin-top: 8px; color: #b3b3b3; }
+    footer { text-align: center; color: #808080; font-size: 13px; padding: 28px 0 44px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="#"><img src="icon128.png" alt="">RateFlix</a>
+      <div class="links">
+        <a href="#how">How it works</a>
+        <a href="#support">Support</a>
+        <a href="privacy.html">Privacy</a>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <img src="icon128.png" alt="RateFlix logo">
+      <h1>RateFlix</h1>
+      <p class="tagline">Know before you watch.</p>
+      <!-- Replace the # below with your Chrome Web Store link after publishing -->
+      <a class="cta" href="#">Add to Chrome</a>
+      <a class="cta ghost" href="#how">How it works</a>
+      <div><span class="badge">
+        <span><span class="imdb">IMDb</span> 7.8</span>
+        <span class="join"><span class="mc">MC</span><span class="sc">78</span></span>
+        <span>2024</span>
+      </span></div>
+    </header>
+
+    <section>
+      <h2>What it does</h2>
+      <p>RateFlix adds quick quality info to the titles on Netflix, so you can decide whether something is worth your time before you click it.</p>
+      <ul>
+        <li><strong>IMDb rating</strong> on every title card</li>
+        <li><strong>Metacritic score</strong>, color-coded green, yellow or red</li>
+        <li><strong>Release year</strong>, to tell a new film from an older remake</li>
+        <li><strong>Common Sense Media link</strong> in the hover preview, for age guidance</li>
+      </ul>
+    </section>
+
+    <section id="how">
+      <h2>Getting started</h2>
+      <ol>
+        <li>Install RateFlix from the Chrome Web Store.</li>
+        <li>Get a free API key at <a href="https://www.omdbapi.com/apikey.aspx" target="_blank" rel="noopener">omdbapi.com/apikey.aspx</a> (1,000 lookups per day).</li>
+        <li>Click the RateFlix icon, open <em>Settings</em>, paste your key and click <em>Save</em>.</li>
+        <li>Open Netflix and browse. Ratings appear on each title.</li>
+      </ol>
+    </section>
+
+    <section id="support">
+      <h2>Support</h2>
+      <p>Something not working? Check these first.</p>
+      <details>
+        <summary>No ratings appear on Netflix</summary>
+        <p>Open RateFlix Settings, paste your OMDb key, click <em>Test key</em>, then <em>Save</em>. Refresh Netflix afterward. The key must be activated by clicking the link in the email OMDb sends you.</p>
+      </details>
+      <details>
+        <summary>A title shows the wrong rating or year</summary>
+        <p>Ratings are matched by title name, so remakes and localized titles can match the wrong film. Tell me which title and I'll look into it.</p>
+      </details>
+      <details>
+        <summary>Ratings stopped after an update</summary>
+        <p>Refresh your Netflix tab. If it still fails, Netflix may have changed its page layout. Contact me and I'll fix it.</p>
+      </details>
+      <details>
+        <summary>"Daily limit reached" or ratings missing late in the day</summary>
+        <p>The free OMDb key allows 1,000 lookups per day. Titles already seen are cached and don't count again, so it recovers the next day.</p>
+      </details>
+      <details>
+        <summary>How do I clear saved ratings?</summary>
+        <p>Open Settings and click <em>Clear cached ratings</em>.</p>
+      </details>
+      <p style="margin-top:16px">Still stuck? Email <a href="mailto:YOUR_EMAIL@example.com">YOUR_EMAIL@example.com</a> with the title name and what you see.</p>
+    </section>
+
+    <footer>
+      <a href="privacy.html">Privacy Policy</a><br>
+      RateFlix is an independent project. It is not affiliated with, endorsed by or sponsored by Netflix, IMDb, Metacritic, Common Sense Media or OMDb. All trademarks belong to their respective owners.
+    </footer>
+  </div>
+</body>
+</html>
